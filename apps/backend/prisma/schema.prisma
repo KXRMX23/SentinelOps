@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  OPERATOR
+  VIEWER
+}
+
+enum IncidentSeverity {
+  CRITICAL
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum IncidentStatus {
+  OPEN
+  INVESTIGATING
+  AWAITING_APPROVAL
+  RESOLVING
+  RESOLVED
+  CLOSED
+}
+
+enum IncidentSource {
+  ALERT
+  MANUAL
+  ANOMALY
+}
+
+enum AlertStatus {
+  FIRING
+  RESOLVED
+}
+
+enum RecoveryActionStatus {
+  PENDING
+  AWAITING_APPROVAL
+  APPROVED
+  REJECTED
+  EXECUTING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(VIEWER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  incidents       Incident[]    @relation("IncidentReporter")
+  approvedActions RecoveryAction[] @relation("ActionApprover")
+  auditLogs       AuditLog[]
+}
+
+model Incident {
+  id          String           @id @default(uuid())
+  title       String
+  description String?
+  severity    IncidentSeverity
+  status      IncidentStatus   @default(OPEN)
+  source      IncidentSource
+  startedAt   DateTime         @default(now())
+  resolvedAt  DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  reporterId String?
+  reporter   User? @relation("IncidentReporter", fields: [reporterId], references: [id])
+
+  alerts         Alert[]
+  investigations Investigation[]
+  recoveryActions RecoveryAction[]
+  auditLogs      AuditLog[]
+}
+
+model Alert {
+  id          String      @id @default(uuid())
+  fingerprint String      @unique
+  name        String
+  status      AlertStatus @default(FIRING)
+  source      String
+  description String?
+  startsAt    DateTime    @default(now())
+  endsAt      DateTime?
+  createdAt   DateTime    @default(now())
+
+  incidentId String?
+  incident   Incident? @relation(fields: [incidentId], references: [id])
+}
+
+model Investigation {
+  id              String   @id @default(uuid())
+  summary         String
+  rootCause       String?
+  confidenceScore Float?
+  recommendations Json?
+  createdAt       DateTime @default(now())
+
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id])
+}
+
+model RecoveryAction {
+  id          String   @id @default(uuid())
+  actionType  String
+  description String
+  status      RecoveryActionStatus   @default(PENDING)
+  approvedAt  DateTime?
+  executedAt  DateTime?
+  result      Json?
+  createdAt   DateTime @default(now())
+
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id])
+
+  approvedById String?
+  approvedBy   User? @relation("ActionApprover", fields: [approvedById], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  event     String
+  details   Json?
+  createdAt DateTime @default(now())
+
+  userId String?
+  user   User? @relation(fields: [userId], references: [id])
+
+  incidentId String?
+  incident   Incident? @relation(fields: [incidentId], references: [id])
+}
