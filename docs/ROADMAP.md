@@ -16,11 +16,20 @@ Day 2 — Backend & Database Foundation
 * Configure PostgreSQL and Prisma.
 * Establish environment configuration and initial database models.
 
-Day 3 — Monitored Application
+Day 3 — Monitored Application [COMPLETED]
 
-* Build a sample application to monitor.
-* Implement health-check endpoints.
-* Add structured logging and application metrics.
+* Build a standalone monitored application using TypeScript and Express.
+* Implement the application health endpoint.
+* Add structured JSON logging using Pino.
+* Integrate Prometheus metrics using @prometheus-io/client.
+* Expose HTTP request counters and request-duration histograms.
+* Collect Node.js process metrics.
+* Verify health endpoint, metrics endpoint, logging, and TypeScript build.
+* Commit and push the implementation to GitHub.
+
+Completion:
+* Commit: 6a47c35
+* Status: Implemented, tested, committed, and pushed.
 
 Day 4 — Monitoring Infrastructure
 
