@@ -1,0 +1,42 @@
+groups:
+  - name: sentinelops-alerts
+    rules:
+      - alert: MonitoredAppDown
+        expr: up{job="sentinelops-monitored-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+          service: monitored-app
+        annotations:
+          summary: "Monitored application is down"
+          description: "Prometheus cannot scrape the monitored application."
+
+      - alert: HighHTTP5xxErrorRate
+        expr: |
+          sum(rate(monitored_app_http_requests_total{status_code=~"5.."}[1m]))
+          /
+          clamp_min(sum(rate(monitored_app_http_requests_total[1m])), 0.001)
+          > 0.05
+        for: 30s
+        labels:
+          severity: warning
+          service: monitored-app
+        annotations:
+          summary: "High HTTP 5xx error rate"
+          description: "More than 5% of monitored application requests are returning 5xx errors."
+
+      - alert: HighP95ResponseLatency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(monitored_app_http_request_duration_seconds_bucket[5m])
+            )
+          ) > 1
+        for: 1m
+        labels:
+          severity: warning
+          service: monitored-app
+        annotations:
+          summary: "High application response latency"
+          description: "The monitored application's p95 response latency exceeds 1 second."
