@@ -67,18 +67,23 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     httpRequestsTotal.inc(labels);
     httpRequestDuration.observe(labels, durationSeconds);
 
-    logger.info(
-      {
-        method: req.method,
-        path: req.path,
-        statusCode: res.statusCode,
-        responseTimeMs: Number((durationSeconds * 1000).toFixed(2)),
-      },
-      "HTTP request completed",
-    );
-  });
+  const logContext = {
+  method: req.method,
+  path: req.path,
+  statusCode: res.statusCode,
+  responseTimeMs: Number((durationSeconds * 1000).toFixed(2)),
+};
 
-  next();
+if (res.statusCode >= 500) {
+  logger.error(logContext, "HTTP request failed");
+} else if (res.statusCode >= 400) {
+  logger.warn(logContext, "HTTP request completed with client error");
+} else {
+  logger.info(logContext, "HTTP request completed");
+}
+
+});
+next();
 });
 
 // Root endpoint

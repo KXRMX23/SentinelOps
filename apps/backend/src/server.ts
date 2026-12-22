@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import prisma from "./prisma";
 import incidentRoutes from "./routes/incident.routes";
+import logRoutes from "./routes/log.routes";
 
 dotenv.config();
 
@@ -12,8 +13,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Incident routes
+// API routes
 app.use("/api/incidents", incidentRoutes);
+app.use("/api/logs", logRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {
