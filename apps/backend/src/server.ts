@@ -5,6 +5,7 @@ import prisma from "./prisma";
 import incidentRoutes from "./routes/incident.routes";
 import logRoutes from "./routes/log.routes";
 import anomalyRoutes from "./routes/anomaly.routes";
+import rcaRoutes from "./routes/rca.routes";
 
 dotenv.config();
 
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use("/api/incidents", incidentRoutes);
 app.use("/api/logs", logRoutes);
 app.use("/api/anomalies", anomalyRoutes);
+app.use("/api/rca", rcaRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {

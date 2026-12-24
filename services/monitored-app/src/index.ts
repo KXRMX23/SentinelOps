@@ -115,6 +115,8 @@ app.get("/metrics", async (_req: Request, res: Response) => {
   }
 });
 
+
+
 // Handle unknown routes
 app.use((_req: Request, res: Response) => {
   res.status(404).json({
