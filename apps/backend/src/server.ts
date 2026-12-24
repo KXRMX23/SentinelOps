@@ -7,6 +7,7 @@ import logRoutes from "./routes/log.routes";
 import anomalyRoutes from "./routes/anomaly.routes";
 import rcaRoutes from "./routes/rca.routes";
 import intelligenceRoutes from "./routes/intelligence.routes";
+import aiRoutes from "./routes/ai.routes";
 
 dotenv.config();
 
@@ -22,6 +23,7 @@ app.use("/api/logs", logRoutes);
 app.use("/api/anomalies", anomalyRoutes);
 app.use("/api/rca", rcaRoutes);
 app.use("/api/incidents", intelligenceRoutes);
+app.use("/api/ai", aiRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {
