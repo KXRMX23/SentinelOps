@@ -595,3 +595,57 @@
     flex-direction: column;
   }
 }
+
+/* Incident dashboard cards */
+.incident-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.incident-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.severity-badge,
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.severity-critical {
+  color: #ff8585;
+  background: rgba(239, 68, 68, 0.16);
+}
+
+.severity-high {
+  color: #ffad72;
+  background: rgba(249, 115, 22, 0.16);
+}
+
+.severity-medium {
+  color: #f5d477;
+  background: rgba(234, 179, 8, 0.16);
+}
+
+.severity-low {
+  color: #80d9a5;
+  background: rgba(34, 197, 94, 0.16);
+}
+
+.status-badge {
+  color: #9fc5ff;
+  background: rgba(59, 130, 246, 0.16);
+}
+
+.incident-card .module-footer {
+  margin-top: auto;
+}
