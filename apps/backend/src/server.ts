@@ -9,6 +9,7 @@ import rcaRoutes from "./routes/rca.routes";
 import intelligenceRoutes from "./routes/intelligence.routes";
 import aiRoutes from "./routes/ai.routes";
 import aiAnalysisRoutes from "./routes/ai-analysis.routes";
+import recoveryPlaybookRoutes from "./routes/recovery-playbook.routes";
 
 dotenv.config();
 
@@ -26,6 +27,7 @@ app.use("/api/rca", rcaRoutes);
 app.use("/api/incidents", intelligenceRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/ai/incidents", aiAnalysisRoutes);
+app.use("/api/incidents", recoveryPlaybookRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {
