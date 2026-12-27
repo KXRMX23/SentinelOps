@@ -37,6 +37,7 @@ const LATENCY_THRESHOLD = 1;
 export async function analyzeIncident(
   incidentId: string,
   windowMinutes = 15,
+  persistInvestigation = true,
 ): Promise<RCAResult | null> {
   const incident = await prisma.incident.findUnique({
     where: { id: incidentId },
@@ -300,15 +301,17 @@ for (const alert of relevantAlerts) {
     limitations,
   };
 
-  await prisma.investigation.create({
-    data: {
-      incidentId,
-      summary: conclusion,
-      rootCause: hypotheses[0]?.cause ?? null,
-      confidenceScore: hypotheses[0]?.confidence ?? null,
-      recommendations: hypotheses[0]?.recommendations ?? [],
-    },
-  });
+  if (persistInvestigation) {
+    await prisma.investigation.create({
+      data: {
+        incidentId,
+        summary: conclusion,
+        rootCause: hypotheses[0]?.cause ?? null,
+        confidenceScore: hypotheses[0]?.confidence ?? null,
+        recommendations: hypotheses[0]?.recommendations ?? [],
+      },
+    });
+  }
 
   return result;
 }
