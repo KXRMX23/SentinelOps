@@ -10,6 +10,7 @@ import intelligenceRoutes from "./routes/intelligence.routes";
 import aiRoutes from "./routes/ai.routes";
 import aiAnalysisRoutes from "./routes/ai-analysis.routes";
 import recoveryPlaybookRoutes from "./routes/recovery-playbook.routes";
+import authRoutes from "./routes/auth.routes";
 
 dotenv.config();
 
@@ -28,6 +29,7 @@ app.use("/api/incidents", intelligenceRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/ai/incidents", aiAnalysisRoutes);
 app.use("/api/incidents", recoveryPlaybookRoutes);
+app.use("/api/auth", authRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {
