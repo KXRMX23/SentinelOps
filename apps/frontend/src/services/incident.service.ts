@@ -159,3 +159,57 @@ export async function getIncidentIntelligence(
 
   return (await response.json()) as IncidentIntelligence;
 }
+
+export interface UpdateIncidentPayload {
+  title?: string;
+  description?: string | null;
+  severity?: IncidentSeverity;
+  status?: IncidentStatus;
+}
+
+export async function updateIncident(
+  incidentId: string,
+  payload: UpdateIncidentPayload,
+): Promise<Incident> {
+  const response = await fetch(
+    `${API_BASE_URL}/incidents/${incidentId}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    },
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+
+    throw new Error(
+      error?.message ?? `Failed to update incident (${response.status})`,
+    );
+  }
+
+  const data: { incident: Incident } = await response.json();
+
+  return data.incident;
+}
+
+export async function deleteIncident(
+  incidentId: string,
+): Promise<void> {
+  const response = await fetch(
+    `${API_BASE_URL}/incidents/${incidentId}`,
+    {
+      method: "DELETE",
+    },
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+
+    throw new Error(
+      error?.message ?? `Failed to delete incident (${response.status})`,
+    );
+  }
+}
