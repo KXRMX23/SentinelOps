@@ -144,25 +144,32 @@ No unrestricted shell execution by the LLM.
 
 ## 7. Local Deployment Architecture
 
-All application components will run locally.
+SentinelOps runs as a local production-style simulation. Its application services and monitoring infrastructure are started independently.
 
-Docker Compose will orchestrate:
+## Docker Compose Infrastructure
 
-- SentinelOps backend.
-- SentinelOps frontend.
-- Monitored application.
-- Incident engine.
-- PostgreSQL.
-- Prometheus.
-- Grafana.
-- Loki.
-- Ollama (optional local AI runtime).
+The Docker Compose configuration at infrastructure/docker/docker-compose.yml orchestrates:
 
-Terraform will be used for local infrastructure
-simulation and configuration where appropriate.
+* Monitored application.
+* Prometheus for metrics collection.
+* Grafana for monitoring dashboards.
+* Loki for centralized log aggregation.
+* Grafana Alloy for telemetry collection.
 
-No paid cloud infrastructure or billable AWS
-resources will be provisioned.
+## Separately Managed Components
+
+The following components run outside the monitoring Docker Compose stack:
+
+* SentinelOps backend (Node.js and Express).
+* SentinelOps frontend (React and Vite).
+* PostgreSQL database.
+* Ollama (optional local AI runtime).
+
+The incident engine is implemented as backend functionality rather than a separate deployed service.
+
+Terraform and local infrastructure simulation are part of the project’s infrastructure tooling where applicable.
+
+No paid cloud infrastructure or billable AWS resources are provisioned.
 
 ## 8. Technology Stack
 
