@@ -649,3 +649,11 @@
 .incident-card .module-footer {
   margin-top: auto;
 }
+
+.incident-details .icon-button {
+  width: auto;
+  min-width: max-content;
+  padding: 10px 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}

@@ -69,3 +69,93 @@ export async function getIncidentById(
 
   return data.incident;
 }
+
+export interface IncidentInvestigation {
+  id: string;
+  summary: string;
+  rootCause: string | null;
+  confidenceScore: number | null;
+  recommendations: string[];
+  createdAt: string;
+  incidentId: string;
+}
+
+export interface RecoveryAction {
+  id: string;
+  actionType: string;
+  description: string;
+  status: string;
+  approvedAt: string | null;
+  executedAt: string | null;
+  result: {
+    playbookName?: string;
+    riskLevel?: string;
+    requiresApproval?: boolean;
+    steps?: string[];
+  } | null;
+  createdAt: string;
+  incidentId: string;
+}
+
+export interface AuditEvent {
+  id: string;
+  event: string;
+  details: Record<string, unknown> | null;
+  createdAt: string;
+  userId: string | null;
+  incidentId: string;
+}
+
+export interface IncidentIntelligence {
+  status: string;
+  generatedAt: string;
+  incident: Omit<Incident, "alerts">;
+  intelligence: {
+    alerts: Incident["alerts"];
+    latestInvestigation: IncidentInvestigation | null;
+    anomalySnapshot: {
+      scope: string;
+      data: {
+        evaluatedAt: string;
+        anomalies: unknown[];
+        checks: Array<{
+          metric: string;
+          status: string;
+        }>;
+      } | null;
+    };
+    logCorrelation: {
+      windowMinutes: number;
+      totalLogsRetrieved: number;
+      relevantLogs: number;
+      logs: unknown[];
+    } | null;
+    recoveryActions: RecoveryAction[];
+    auditHistory: AuditEvent[];
+  };
+  summary: {
+    alertCount: number;
+    investigationAvailable: boolean;
+    recoveryActionCount: number;
+    auditEventCount: number;
+    anomalyCount: number | null;
+    relevantLogCount: number | null;
+  };
+  limitations: string[];
+}
+
+export async function getIncidentIntelligence(
+  incidentId: string,
+): Promise<IncidentIntelligence> {
+  const response = await fetch(
+    `${API_BASE_URL}/incidents/${incidentId}/intelligence`,
+  );
+
+  if (!response.ok) {
+    throw new Error(
+      `Failed to fetch incident intelligence (${response.status})`,
+    );
+  }
+
+  return (await response.json()) as IncidentIntelligence;
+}
