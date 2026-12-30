@@ -19,6 +19,12 @@ import {
 } from "lucide-react";
 
 import { useEffect, useState } from "react";
+import {
+  getStoredSession,
+  logout,
+  type AuthSession,
+} from "./services/auth.service";
+import Login from "./pages/Login";
 import "./App.css";
 
 import {
@@ -34,6 +40,7 @@ import Monitoring from "./pages/Monitoring";
 import AIAnalysis from "./pages/AIAnalysis";
 import Investigations from "./pages/Investigations";
 import Analytics from "./pages/Analytics";
+import RecoveryActions from "./pages/RecoveryActions";
 
 const navigation = [
   {
@@ -63,8 +70,12 @@ const navigation = [
 ];
 
 function App() {
-  const [activePage, setActivePage] = useState("Overview");
+  const [session, setSession] = useState<AuthSession | null>(
+    () => getStoredSession(),
+  );
 
+  const [activePage, setActivePage] = useState("Overview");
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,8 +95,13 @@ function App() {
   const [intelligenceError, setIntelligenceError] =
     useState<string | null>(null);
 
-  useEffect(() => {
-    async function loadIncidents() {
+    useEffect(() => {
+  if (!session) {
+    setLoading(false);
+    return;
+  }
+
+  async function loadIncidents() {
       try {
         const data = await getIncidents();
         setIncidents(data);
@@ -101,7 +117,7 @@ function App() {
     }
 
     void loadIncidents();
-  }, []);
+  }, [session]);
 
   async function handleIncidentClick(incidentId: string) {
     setDetailLoading(true);
@@ -149,9 +165,18 @@ function App() {
     setDetailError(null);
   }
 
+  if (!session) {
   return (
-    <div className="app-shell">
+    <Login
+      onLoginSuccess={() => {
+        setSession(getStoredSession());
+      }}
+    />
+  );
+}
 
+return (
+  <div className="app-shell">
       {/* Sidebar */}
 
       <aside className="sidebar">
@@ -251,16 +276,48 @@ function App() {
             <CircleHelp size={18} /> Help & Support
           </a>
 
-          <div className="profile">
-            <div className="avatar">SO</div>
+          <div className="profile-container">
+  <button
+    type="button"
+    className="profile"
+    onClick={() => setProfileMenuOpen((open) => !open)}
+    aria-expanded={profileMenuOpen}
+    aria-label="Open profile menu"
+  >
+    <div className="avatar">
+      {session.user.name.slice(0, 2).toUpperCase()}
+    </div>
 
-            <div>
-              <strong>Sentinel Operator</strong>
-              <span>Local Administrator</span>
-            </div>
+    <div>
+      <strong>{session.user.name}</strong>
+      <span>{session.user.role}</span>
+    </div>
 
-            <ChevronDown size={16} />
-          </div>
+    <ChevronDown size={16} />
+  </button>
+
+  {profileMenuOpen && (
+    <div className="profile-dropdown">
+      <div className="profile-dropdown-info">
+        <strong>{session.user.email}</strong>
+        <span>{session.user.role} ACCOUNT</span>
+      </div>
+
+      <button
+        type="button"
+        className="profile-logout"
+        onClick={() => {
+          logout();
+          setSession(null);
+          setProfileMenuOpen(false);
+          setActivePage("Overview");
+        }}
+      >
+        Logout
+      </button>
+    </div>
+  )}
+</div>
         </div>
       </aside>
 
@@ -294,7 +351,9 @@ function App() {
 
           {/* Dedicated Incidents Page */}
 
-          {activePage === "Incidents" ? (
+          {activePage === "Recovery Actions" ? (
+            <RecoveryActions />
+          ) : activePage === "Incidents" ? (
             <Incidents />
           ) : activePage === "Monitoring" ? (
             <Monitoring />
