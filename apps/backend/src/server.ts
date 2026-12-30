@@ -13,6 +13,7 @@ import recoveryPlaybookRoutes from "./routes/recovery-playbook.routes";
 import authRoutes from "./routes/auth.routes";
 import recoveryApprovalRoutes from "./routes/recovery-approval.routes";
 import incidentReportRoutes from "./routes/incident-report.routes";
+import investigationRoutes from "./routes/investigation.routes";
 
 dotenv.config();
 
@@ -34,6 +35,7 @@ app.use("/api/incidents", recoveryPlaybookRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/recovery-actions", recoveryApprovalRoutes);
 app.use("/api/incidents", incidentReportRoutes);
+app.use("/api/investigations", investigationRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {
