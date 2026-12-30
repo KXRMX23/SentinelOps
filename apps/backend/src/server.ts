@@ -16,6 +16,7 @@ import incidentReportRoutes from "./routes/incident-report.routes";
 import investigationRoutes from "./routes/investigation.routes";
 import analyticsRoutes from "./routes/analytics.routes";
 import infrastructureRoutes from "./routes/infrastructure.routes";
+import auditRoutes from "./routes/audit.routes";
 
 dotenv.config();
 
@@ -40,6 +41,7 @@ app.use("/api/incidents", incidentReportRoutes);
 app.use("/api/investigations", investigationRoutes);
 app.use("/api/analytics", analyticsRoutes);
 app.use("/api/infrastructure", infrastructureRoutes);
+app.use("/api/audit-logs", auditRoutes);
 
 // Backend health check
 app.get("/health", (_req, res) => {

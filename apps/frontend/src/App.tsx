@@ -42,6 +42,7 @@ import Investigations from "./pages/Investigations";
 import Analytics from "./pages/Analytics";
 import RecoveryActions from "./pages/RecoveryActions";
 import Infrastructure from "./pages/Infrastructure";
+import AuditLogs from "./pages/AuditLogs";
 
 const navigation = [
   {
@@ -366,7 +367,10 @@ return (
             <Analytics />
           ) : activePage === "Infrastructure" ? (
             <Infrastructure />
-          ) : (
+          ) : activePage === "Audit Logs" ? (
+            <AuditLogs />
+          ) : ( 
+
             /* Existing Overview - Preserved */
 
             <>
