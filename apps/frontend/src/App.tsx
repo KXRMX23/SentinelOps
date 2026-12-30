@@ -30,6 +30,7 @@ import {
 } from "./services/incident.service";
 
 import Incidents from "./pages/Incidents";
+import Monitoring from "./pages/Monitoring";
 
 const navigation = [
   {
@@ -291,9 +292,10 @@ function App() {
           {/* Dedicated Incidents Page */}
 
           {activePage === "Incidents" ? (
-            <Incidents />
-          ) : (
-
+  <Incidents />
+) : activePage === "Monitoring" ? (
+  <Monitoring />
+) : (
             /* Existing Overview - Preserved */
 
             <>

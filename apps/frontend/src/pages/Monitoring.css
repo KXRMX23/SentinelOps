@@ -1,0 +1,421 @@
+.monitoring-page {
+  color: #e8edf7;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+
+.monitoring-header,
+.monitoring-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.monitoring-eyebrow {
+  color: #7198ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  margin-bottom: 9px;
+}
+
+.monitoring-header h1 {
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.monitoring-header p,
+.monitoring-section-heading p {
+  color: #8c98ad;
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.monitoring-refresh {
+  background: #172641;
+  border: 1px solid #2b4269;
+  border-radius: 9px;
+  color: #c5d7ff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 11px 16px;
+  transition: 0.2s ease;
+}
+
+.monitoring-refresh:hover:not(:disabled) {
+  background: #20385f;
+}
+
+.monitoring-refresh:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.monitoring-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.monitoring-section-heading h2 {
+  color: #e7edf8;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.monitoring-evaluated,
+.monitoring-log-count {
+  color: #8492a9;
+  font-size: 11px;
+}
+
+.monitoring-health-grid,
+.monitoring-stats-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.monitoring-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.monitoring-card,
+.monitoring-panel {
+  background: #101a2a;
+  border: 1px solid #1e2b40;
+  border-radius: 12px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.monitoring-card-label {
+  color: #8290a7;
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.monitoring-health-value {
+  align-items: center;
+  color: #e8edf7;
+  display: flex;
+  font-size: 20px;
+  font-weight: 750;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.monitoring-card p {
+  color: #8290a7;
+  font-size: 11px;
+  margin: 9px 0 0;
+}
+
+.monitoring-status-dot {
+  border-radius: 50%;
+  height: 9px;
+  width: 9px;
+}
+
+.monitoring-status-dot.healthy {
+  background: #35cf91;
+  box-shadow: 0 0 10px #35cf9166;
+}
+
+.monitoring-status-dot.unavailable {
+  background: #f05d68;
+  box-shadow: 0 0 10px #f05d6866;
+}
+
+.monitoring-stat {
+  color: #e7edf8;
+  display: block;
+  font-size: 29px;
+  margin-top: 12px;
+}
+
+.critical-text {
+  color: #ff6875;
+}
+
+.warning-text {
+  color: #f3b75c;
+}
+
+.success-text {
+  color: #35cf91;
+}
+
+.monitoring-panel h3 {
+  color: #e5ebf6;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 15px;
+}
+
+.monitoring-check-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.monitoring-check-row {
+  align-items: center;
+  border-top: 1px solid #1e2b40;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  font-size: 12px;
+}
+
+.monitoring-check-row:first-child {
+  border-top: 0;
+}
+
+.monitoring-check-status {
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 9px;
+  text-transform: uppercase;
+}
+
+.monitoring-check-status.normal {
+  background: #12352e;
+  color: #45d7a0;
+}
+
+.monitoring-check-status.anomaly {
+  background: #48232c;
+  color: #ff7884;
+}
+
+.monitoring-check-status.insufficient_data {
+  background: #3c3321;
+  color: #e8bd6a;
+}
+
+.monitoring-anomaly-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.monitoring-anomaly {
+  background: #0c1421;
+  border: 1px solid #29374d;
+  border-radius: 9px;
+  padding: 14px;
+}
+
+.monitoring-anomaly-top {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.monitoring-anomaly-top strong {
+  font-size: 12px;
+}
+
+.monitoring-severity {
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 8px;
+  text-transform: uppercase;
+}
+
+.monitoring-severity.critical {
+  background: #4a202a;
+  color: #ff7783;
+}
+
+.monitoring-severity.warning {
+  background: #45351e;
+  color: #efbd69;
+}
+
+.monitoring-anomaly p {
+  color: #a6b2c5;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.monitoring-anomaly-values {
+  color: #c6d1e2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 11px;
+}
+
+.monitoring-anomaly small {
+  color: #75839a;
+  display: block;
+  font-size: 10px;
+  margin-top: 12px;
+}
+
+.monitoring-filters {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  margin-bottom: 16px;
+}
+
+.monitoring-filters input,
+.monitoring-filters select {
+  background: #0b1421;
+  border: 1px solid #29374d;
+  border-radius: 7px;
+  color: #dce5f3;
+  font-size: 11px;
+  min-width: 0;
+  outline: none;
+  padding: 11px;
+}
+
+.monitoring-filters input:focus,
+.monitoring-filters select:focus {
+  border-color: #5c8fff;
+}
+
+.monitoring-filters input::placeholder {
+  color: #738198;
+}
+
+.monitoring-log-summary {
+  color: #8290a7;
+  font-size: 10px;
+  margin-bottom: 12px;
+}
+
+.monitoring-log-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.monitoring-log-row {
+  align-items: flex-start;
+  border-top: 1px solid #1d293a;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 155px 60px minmax(0, 1fr);
+  padding: 12px 0;
+}
+
+.monitoring-log-time {
+  color: #8190a8;
+  font-size: 10px;
+}
+
+.monitoring-log-level {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.monitoring-log-level.error {
+  color: #ff7180;
+}
+
+.monitoring-log-level.warn,
+.monitoring-log-level.warning {
+  color: #edbd69;
+}
+
+.monitoring-log-level.info {
+  color: #75a8ff;
+}
+
+.monitoring-log-level.debug {
+  color: #a5aebe;
+}
+
+.monitoring-log-message {
+  color: #c4cfdf;
+  font-family: "Consolas", monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.monitoring-empty {
+  color: #8190a8;
+  font-size: 12px;
+  padding: 12px 0;
+}
+
+.monitoring-error {
+  background: #3c2029;
+  border: 1px solid #77313e;
+  border-radius: 8px;
+  color: #ffabb2;
+  font-size: 12px;
+  padding: 12px 15px;
+}
+
+.monitoring-loading {
+  color: #aab8cd;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.monitoring-footer {
+  border-top: 1px solid #1e2b40;
+  color: #68778e;
+  font-size: 10px;
+  padding: 17px 0;
+}
+
+@media (max-width: 1050px) {
+  .monitoring-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .monitoring-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .monitoring-header,
+  .monitoring-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .monitoring-header h1 {
+    font-size: 25px;
+  }
+
+  .monitoring-health-grid,
+  .monitoring-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring-log-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .monitoring-anomaly-values {
+    flex-direction: column;
+    gap: 7px;
+  }
+}
