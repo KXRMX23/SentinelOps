@@ -1,0 +1,240 @@
+.infrastructure-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px;
+  color: #e8ecf5;
+}
+
+.infrastructure-header,
+.infrastructure-section-heading,
+.infrastructure-container-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.infrastructure-eyebrow {
+  color: #8999c4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.infrastructure-header h1 {
+  font-size: 30px;
+  margin: 0 0 8px;
+}
+
+.infrastructure-header p,
+.infrastructure-section-heading p {
+  color: #8993a8;
+  margin: 0;
+  font-size: 13px;
+}
+
+.infrastructure-refresh {
+  padding: 11px 18px;
+  border: 1px solid #35415d;
+  border-radius: 9px;
+  background: #1b2540;
+  color: #dce5ff;
+  cursor: pointer;
+}
+
+.infrastructure-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.infrastructure-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.infrastructure-summary-card,
+.infrastructure-container-card,
+.infrastructure-section {
+  background: #111827;
+  border: 1px solid #263247;
+  border-radius: 13px;
+}
+
+.infrastructure-summary-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.infrastructure-summary-card span,
+.infrastructure-container-metrics span {
+  color: #8b97ad;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.infrastructure-summary-card strong {
+  font-size: 27px;
+  color: #e8edff;
+}
+
+.infrastructure-summary-card small {
+  color: #8993a8;
+}
+
+.infrastructure-section {
+  padding: 22px;
+}
+
+.infrastructure-section-heading {
+  margin-bottom: 20px;
+}
+
+.infrastructure-section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 18px;
+}
+
+.infrastructure-section-heading > span {
+  color: #8794aa;
+  font-size: 11px;
+}
+
+.infrastructure-container-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.infrastructure-container-card {
+  padding: 18px;
+  background: #151f30;
+}
+
+.infrastructure-container-heading h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.infrastructure-container-heading > div > span {
+  font-size: 11px;
+  color: #8b97ad;
+}
+
+.infrastructure-running {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.infrastructure-container-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.infrastructure-container-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.infrastructure-container-metrics strong {
+  color: #e6ecfa;
+  font-size: 14px;
+}
+
+.infrastructure-container-io {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  border-top: 1px solid #293449;
+  padding-top: 14px;
+  color: #9ba8bd;
+  font-size: 11px;
+}
+
+.infrastructure-error {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.infrastructure-loading,
+.infrastructure-empty {
+  padding: 45px;
+  text-align: center;
+  color: #9ba8bd;
+}
+
+.infrastructure-refresh:focus-visible {
+  outline: 2px solid #8ca5ff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .infrastructure-container-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .infrastructure-page {
+    padding: 18px;
+  }
+
+  .infrastructure-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .infrastructure-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .infrastructure-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+.infrastructure-running.is-running {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.infrastructure-running.is-stopped {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+}
+
+.infrastructure-health {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+}
+
+.infrastructure-health.healthy {
+  color: #4ade80;
+}
+
+.infrastructure-health.unhealthy {
+  color: #f87171;
+}
+
+.infrastructure-health.starting {
+  color: #fbbf24;
+}
