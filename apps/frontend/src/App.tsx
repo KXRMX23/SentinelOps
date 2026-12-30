@@ -31,6 +31,7 @@ import {
 
 import Incidents from "./pages/Incidents";
 import Monitoring from "./pages/Monitoring";
+import AIAnalysis from "./pages/AIAnalysis";
 
 const navigation = [
   {
@@ -292,10 +293,12 @@ function App() {
           {/* Dedicated Incidents Page */}
 
           {activePage === "Incidents" ? (
-  <Incidents />
-) : activePage === "Monitoring" ? (
-  <Monitoring />
-) : (
+            <Incidents />
+          ) : activePage === "Monitoring" ? (
+            <Monitoring />
+          ) : activePage === "AI Analysis" ? (
+            <AIAnalysis />
+          ) : (
             /* Existing Overview - Preserved */
 
             <>
