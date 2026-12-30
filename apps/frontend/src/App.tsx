@@ -33,6 +33,7 @@ import Incidents from "./pages/Incidents";
 import Monitoring from "./pages/Monitoring";
 import AIAnalysis from "./pages/AIAnalysis";
 import Investigations from "./pages/Investigations";
+import Analytics from "./pages/Analytics";
 
 const navigation = [
   {
@@ -301,6 +302,8 @@ function App() {
             <AIAnalysis />
           ) : activePage === "Investigations" ? (
             <Investigations />
+          ) : activePage === "Analytics" ? (
+            <Analytics />
           ) : (
             /* Existing Overview - Preserved */
 
