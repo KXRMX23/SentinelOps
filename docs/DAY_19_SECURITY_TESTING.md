@@ -12,7 +12,7 @@ Validate SentinelOps authentication, authorization, input validation, audit pers
 | No currently tracked environment files matching `*env` | PASS |
 | Git working tree clean before and after testing | PASS |
 
-Note: These checks verify current Git tracking and ignore configuration. They do not establish that secrets were never committed in repository history.
+Note: The commit above records the repository state during Day 19 testing. Subsequent frontend and audit-log implementation commits were completed separately.
 
 ## 2. Authentication and Authorization
 
@@ -48,6 +48,12 @@ The AuditLog model stores event details, timestamp, optional user ID, and option
 Both event types were visible in the PostgreSQL AuditLog table through pgAdmin. These were existing records from earlier project work.
 
 The application currently has no dedicated audit retrieval API endpoint. Database verification was therefore performed directly through pgAdmin.
+
+### Subsequent Implementation
+
+After Day 19 testing, a dedicated authenticated Audit Logs API was implemented.
+
+The endpoint `GET /api/audit-logs` supports pagination and event filtering. The Audit Logs dashboard displays persisted audit records using the authenticated API.
 
 ## 5. Database Failure and Recovery
 
@@ -100,7 +106,7 @@ Frontend production build successfully transformed 2,244 modules.
 
 ## 10. Known Limitations
 
-- No application-level audit retrieval endpoint currently exists.
+
 - The monitored application container has no Docker healthcheck configured.
 - Historical Loki batches outside its accepted timestamp window can be rejected.
 - Current environment-file checks do not constitute a full Git history secret scan.

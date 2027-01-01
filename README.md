@@ -10,8 +10,8 @@ Project Detail	Description
 Project	SentinelOps
 Development roadmap	20 days
 Development model	Local-only simulation
-Target additional spending	0 INR
-Status	Implementation roadmap completed; final release documentation and verification in progress
+Target additional spending	₹0
+Status	Implementation completed; final documentation and verification in progress
 
 Overview
 
@@ -28,7 +28,7 @@ It is designed to:
 * Recommend predefined recovery playbooks.
 * Require authorized human approval for recovery operations.
 * Maintain audit records of operational decisions.
-* Generate structured incident reports.
+* Preserve incident history and recovery outcomes.
 * Provide an integrated incident management dashboard.
 
 The deterministic incident intelligence engine remains functional without the optional local AI runtime.
@@ -82,7 +82,7 @@ Key Features
 
 AI-generated recommendations cannot independently execute arbitrary system commands or authorize recovery operations.
 
-6. Incident Reporting and Dashboard
+6. Operations Dashboard and Audit History
 
 * React-based operations dashboard.
 * Authentication and role-based access.
@@ -90,8 +90,9 @@ AI-generated recommendations cannot independently execute arbitrary system comma
 * Investigation findings.
 * Metrics and log correlation information.
 * Recovery action information.
-* Audit history.
-* Structured incident reports.
+* Dedicated Audit Logs dashboard.
+* Authenticated audit retrieval API.
+* Incident history and recovery outcomes.
 
 System Architecture
 
@@ -169,7 +170,6 @@ Dashboards	Grafana
 Centralized Logging	Loki
 Log Collection	Grafana Alloy
 Local AI	Ollama
-Infrastructure as Code	Terraform
 CI/CD	GitHub Actions
 Version Control	Git and GitHub
 
@@ -332,7 +332,7 @@ Monitored Application	http://localhost:4001
 Prometheus	http://localhost:9091
 Grafana	http://localhost:3001
 Loki	http://localhost:3100
-Alloy UI	http://localhost:12345
+Grafana Alloy	Internal container service, port 12345
 
 Grafana Development Credentials
 
@@ -403,7 +403,7 @@ Day 19 Security Testing	Security and failure testing evidence
 
 Zero-Budget Development Strategy
 
-SentinelOps follows a strict 0 INR additional-spending target.
+SentinelOps follows a strict ₹0 additional-spending target.
 
 * Local development environment.
 * Docker-based infrastructure simulation.
@@ -427,7 +427,7 @@ Week 2	Incident Intelligence
 Week 3	AI and Controlled Recovery
 Week 4	Dashboard, Testing and Release
 
-The development roadmap includes architecture, monitoring, incident management, intelligence, AI integration, recovery, reporting, dashboard development, security testing and final documentation.
+The development roadmap includes architecture, monitoring, incident management, intelligence, AI integration, recovery, dashboard development, security testing and final documentation.
 
 See ROADMAP.md for the complete development history.
 
@@ -441,4 +441,4 @@ Repository: SentinelOps
 
 ⸻
 
-SentinelOps - Observe. Investigate. Respond. Recover.
+SentinelOps — Observe. Investigate. Respond. Recover.

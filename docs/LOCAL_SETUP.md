@@ -12,7 +12,8 @@ Tool	Purpose
 Git	Clone and manage the repository
 Node.js and npm	Run the backend and frontend
 Docker Desktop	Run monitoring infrastructure and the monitored application
-PostgreSQL	Store application data
+PostgreSQL	Store application data (managed separately from the monitoring Compose stack)
+
 VS Code	Development environment
 
 Optional:
@@ -155,7 +156,7 @@ Monitored Application	http://localhost:4001
 Prometheus	http://localhost:9091
 Grafana	http://localhost:3001
 Loki	http://localhost:3100
-Grafana Alloy	http://localhost:12345
+Grafana Alloy	Internal container service (port 12345)
 
 Grafana Login
 

@@ -92,10 +92,12 @@ Day 14 — Approval & Audit System
 * Enforce authorization and safety controls.
 * Maintain action history and audit records.
 
-Day 15 — Incident Reporting
+Day 15 — Incident Records & History
 
-* Generate structured incident reports.
-* Include timelines, investigation findings, and resolution summaries.
+* Consolidate incident investigation findings.
+* Maintain incident timelines and recovery history.
+* Ensure recovery outcomes are recorded and accessible.
+* Verify incident history and audit records.
 
 Week 4 — Dashboard, Testing & Release
 

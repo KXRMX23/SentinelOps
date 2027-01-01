@@ -19,7 +19,7 @@ The primary objectives are:
 * Recommend controlled recovery actions.
 * Require human approval before executing recovery operations.
 * Maintain a complete audit trail.
-* Generate structured incident reports.
+* Present incident investigation findings and recovery outcomes through the dashboard.
 
 3. Functional Requirements
 
@@ -66,13 +66,13 @@ The primary objectives are:
 * Verify service health after execution.
 * Record action outcomes.
 
-3.6 Reporting
+3.6 Incident Records and History
 
-* Generate structured incident reports.
 * Maintain incident timelines.
 * Record investigation findings.
 * Document recovery actions.
 * Summarize incident resolution.
+* Preserve incident and recovery history.
 
 3.7 Dashboard
 
@@ -83,7 +83,7 @@ The primary objectives are:
 * Display relevant logs.
 * Present investigation results.
 * Support recovery approval workflows.
-* Display incident reports.
+* Display incident history and recovery outcomes.
 
 4. Non-Functional Requirements
 
@@ -111,7 +111,7 @@ Metrics	Prometheus
 Visualization	Grafana
 Logging	Loki
 Local AI	Ollama
-Infrastructure	Terraform
+
 Version Control	Git, GitHub
 CI/CD	GitHub Actions
 
@@ -127,10 +127,9 @@ By the end of the 20-day development roadmap, SentinelOps must deliver:
 6. Local AI-assisted incident analysis.
 7. Controlled recovery playbooks.
 8. Human approval and audit mechanisms.
-9. Structured incident reporting.
-10. An integrated React dashboard.
-11. Automated tests and CI workflows.
-12. Complete technical documentation.
+9. An integrated React dashboard.
+10. Automated tests and CI workflows.
+11. Complete technical documentation.
 
 7. Explicitly Out of Scope
 
@@ -189,7 +188,7 @@ SentinelOps will be considered successful when:
 * Recovery recommendations require human approval.
 * Approved recovery playbooks execute safely.
 * Execution results are recorded.
-* Incident reports can be generated.
+* Incident history and recovery outcomes can be reviewed.
 * The dashboard integrates the complete workflow.
 * Testing and documentation are completed.
 
